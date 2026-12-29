@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>GameOracle-Sync</title>
+		<link rel="stylesheet" href="popup.css" />
+	</head>
+	<body>
+		<main class="panel">
+			<header class="header">
+				<h1>GameOracle-Sync</h1>
+				<span id="version" class="badge">v0.1.0</span>
+			</header>
+			<p class="subtitle">
+				Sync your own Steamworks CSV reports straight into Game Oracle without storing passwords or
+				cookies.
+			</p>
+			<section class="status-card" aria-live="polite">
+				<div class="row">
+					<span class="label">Steamworks session</span>
+					<span id="steam-status" class="value">Checking…</span>
+				</div>
+				<div class="row">
+					<span class="label">Due reports</span>
+					<span id="due-count" class="value">0</span>
+				</div>
+			</section>
+			<div class="actions">
+				<a
+					id="open-app"
+					class="btn-action"
+					href="https://www.game-oracle.com/steamworks"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					Open Game Oracle
+				</a>
+				<a
+					id="open-steamworks"
+					class="btn-secondary"
+					href="https://partner.steamgames.com/"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					Sign in to Steamworks
+				</a>
+			</div>
+			<footer class="footer">
+				<a
+					href="https://www.game-oracle.com/help/steamworks-sync"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					Help &amp; Privacy
+				</a>
+				<a
+					href="https://github.com/vespitech/gameoracle-sync"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					Source Code
+				</a>
+			</footer>
+		</main>
+		<script type="module" src="popup.js"></script>
+	</body>
+</html>

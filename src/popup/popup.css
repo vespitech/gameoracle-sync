@@ -1,0 +1,143 @@
+:root {
+	color-scheme: dark;
+	--bg: #0f0d12;
+	--panel: rgba(255, 255, 255, 0.06);
+	--border: rgba(255, 255, 255, 0.14);
+	--text: #f5f3f7;
+	--muted: rgba(245, 243, 247, 0.75);
+	--crimson-start: #c81d25;
+	--crimson-end: #9b111e;
+	--ok: #4ade80;
+	--warn: #fbbf24;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	width: 320px;
+	background:
+		radial-gradient(circle at top right, rgba(200, 29, 37, 0.2), transparent 60%), var(--bg);
+	color: var(--text);
+	font-family:
+		system-ui,
+		-apple-system,
+		'Segoe UI',
+		sans-serif;
+	font-size: 14px;
+	line-height: 1.45;
+}
+
+.panel {
+	padding: 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+h1 {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 700;
+}
+
+.badge {
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: var(--panel);
+	border: 1px solid var(--border);
+	font-size: 11px;
+	color: var(--muted);
+}
+
+.subtitle {
+	margin: 0;
+	font-size: 12px;
+	color: var(--muted);
+}
+
+.status-card {
+	background: var(--panel);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+}
+
+.label {
+	color: var(--muted);
+	font-size: 12px;
+}
+
+.value {
+	font-weight: 600;
+	font-size: 13px;
+}
+
+.value.ok {
+	color: var(--ok);
+}
+
+.value.warn {
+	color: var(--warn);
+}
+
+.actions {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.btn-action,
+.btn-secondary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 9px 14px;
+	border-radius: 999px;
+	text-decoration: none;
+	font-weight: 600;
+	font-size: 13px;
+	color: #fff;
+}
+
+.btn-action {
+	background: linear-gradient(135deg, var(--crimson-start), var(--crimson-end));
+	border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.btn-secondary {
+	background: var(--panel);
+	border: 1px solid var(--border);
+}
+
+.footer {
+	display: flex;
+	justify-content: space-between;
+	padding-top: 6px;
+	border-top: 1px solid var(--border);
+	font-size: 12px;
+}
+
+.footer a {
+	color: var(--muted);
+	text-decoration: underline;
+}

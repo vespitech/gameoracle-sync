@@ -1,0 +1,43 @@
+{
+	"name": "gameoracle-sync",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"description": "Open-source Manifest V3 Chrome extension for 1-click Steamworks CSV syncing into Game Oracle",
+	"license": "Apache-2.0",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/vespitech/gameoracle-sync.git"
+	},
+	"homepage": "https://www.game-oracle.com/help/steamworks-sync",
+	"packageManager": "pnpm@10.28.2",
+	"scripts": {
+		"preinstall": "npx only-allow pnpm",
+		"icons": "tsx scripts/generate-icons.ts",
+		"build": "tsx scripts/build.ts prod",
+		"build:dev": "tsx scripts/build.ts dev",
+		"package": "pnpm build && tsx scripts/package.ts",
+		"check": "tsc --noEmit",
+		"lint": "prettier --check . && eslint .",
+		"format": "prettier --write .",
+		"test": "vitest run"
+	},
+	"dependencies": {
+		"zod": "^4.1.12"
+	},
+	"devDependencies": {
+		"@eslint/js": "^9.39.0",
+		"@types/chrome": "^0.0.310",
+		"@types/node": "^22.18.0",
+		"eslint": "^9.39.0",
+		"eslint-config-prettier": "^10.1.8",
+		"globals": "^16.4.0",
+		"jsdom": "^27.0.0",
+		"prettier": "^3.6.2",
+		"tsx": "^4.20.6",
+		"typescript": "^5.9.3",
+		"typescript-eslint": "^8.46.2",
+		"vite": "^7.1.12",
+		"vitest": "^3.2.7"
+	}
+}
