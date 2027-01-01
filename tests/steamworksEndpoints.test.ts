@@ -29,6 +29,13 @@ describe('steamworksEndpoints', () => {
 		expect(
 			isLoginRedirect('https://partner.steamgames.com/apps/navtrafficstats/480', 'Steam Guard')
 		).toBe(true);
+		// The address Steamworks sent a signed-out browser to on 2027-01-01.
+		expect(
+			isLoginRedirect('https://partner.steamgames.com/?goto=%2Fapps%2Fnavtrafficstats%2F480', '')
+		).toBe(true);
+		expect(
+			isLoginRedirect('https://partner.steamgames.com/apps/navtrafficstats/480', '<html></html>')
+		).toBe(false);
 		expect(
 			isPermissionDeniedHtml('You do not have permission to View Marketing Traffic Data')
 		).toBe(true);

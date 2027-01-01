@@ -18,7 +18,7 @@ All URLs target Valve's official partner domains (`partner.steamgames.com` and `
 
 1. `steamworksClient.ts` tries the direct CSV fast path first with `credentials: 'include'`.
 2. If the response is CSV (`looksLikeCsv`), it checks `MAX_CSV_BYTES` (40 MB) and returns the text.
-3. If the response is a Steam login redirect or Steam Guard form (`isLoginRedirect`), it stops immediately with `not_logged_in`.
+3. If the response is a Steam login redirect (signed-out visitors go to `partner.steamgames.com/?goto=…`) or Steam Guard form (`isLoginRedirect`), it stops immediately with `not_logged_in`.
 4. If the response is HTTP 403 or permission-denied HTML (`isPermissionDeniedHtml`), it returns `no_permission`.
 5. If the direct URL returns authenticated report-page HTML instead of CSV (for instance after a Valve query-parameter change), `discoverCsvLink()` extracts the live CSV download link on `partner.steamgames.com` / `partner.steampowered.com` and fetches that URL.
 6. Every returned CSV is still validated by `gameoracle-app`'s `previewCsv` / `commitCsv` parser, which matches columns by header name and refuses unexpected formats rather than storing bad numbers.

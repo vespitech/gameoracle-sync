@@ -62,6 +62,8 @@ describe('protocol validation', () => {
 	it('checks origin allowlist strictly by build mode', () => {
 		expect(isAllowedOrigin('https://www.game-oracle.com/workspace', 'prod')).toBe(true);
 		expect(isAllowedOrigin('https://game-oracle.com/steamworks', 'prod')).toBe(true);
+		expect(isAllowedOrigin('https://beta.game-oracle.com/workspace', 'prod')).toBe(true);
+		expect(isAllowedOrigin('https://beta.game-oracle.com.evil.com/', 'prod')).toBe(false);
 		expect(isAllowedOrigin('http://localhost:5173/workspace', 'prod')).toBe(false);
 		expect(isAllowedOrigin('http://localhost:5173/workspace', 'dev')).toBe(true);
 		expect(isAllowedOrigin('https://evil-game-oracle.com/', 'dev')).toBe(false);

@@ -16,6 +16,7 @@ export const SLICE_MODES = ['single', 'daily', 'weekly'] as const;
 export type SliceMode = (typeof SLICE_MODES)[number];
 
 export const ERROR_CODES = [
+	'consent_required',
 	'not_logged_in',
 	'no_permission',
 	'rate_limited',

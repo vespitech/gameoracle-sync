@@ -12,7 +12,11 @@ describe('buildManifest', () => {
 			'https://partner.steampowered.com/*'
 		]);
 		const matches = manifest.content_scripts?.[0]?.matches ?? [];
-		expect(matches).toEqual(['https://www.game-oracle.com/*', 'https://game-oracle.com/*']);
+		expect(matches).toEqual([
+			'https://www.game-oracle.com/*',
+			'https://game-oracle.com/*',
+			'https://beta.game-oracle.com/*'
+		]);
 		expect(JSON.stringify(manifest)).not.toContain('localhost');
 	});
 

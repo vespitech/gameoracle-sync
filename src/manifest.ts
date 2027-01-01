@@ -8,10 +8,14 @@
 
 export type BuildMode = 'prod' | 'dev';
 
-export const EXTENSION_VERSION = '0.1.1';
+export const EXTENSION_VERSION = '0.2.0';
 
 /** Production Game Oracle origins allowed to talk to the content-script bridge. */
-export const PROD_APP_ORIGINS = ['https://www.game-oracle.com', 'https://game-oracle.com'] as const;
+export const PROD_APP_ORIGINS = [
+	'https://www.game-oracle.com',
+	'https://game-oracle.com',
+	'https://beta.game-oracle.com'
+] as const;
 
 /** Local development origin added ONLY to `dist-dev/` builds. */
 export const DEV_APP_ORIGINS = ['http://localhost:5173'] as const;

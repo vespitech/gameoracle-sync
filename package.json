@@ -1,6 +1,6 @@
 {
 	"name": "gameoracle-sync",
-	"version": "0.1.1",
+	"version": "0.2.0",
 	"private": true,
 	"type": "module",
 	"description": "Open-source Manifest V3 Chrome extension for 1-click Steamworks CSV syncing into Game Oracle",

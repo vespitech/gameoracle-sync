@@ -81,8 +81,16 @@ export function directCsvExportUrl(
 /** Allowed hosts when following discovered download links. */
 const ALLOWED_STEAMWORKS_HOSTS = new Set(['partner.steamgames.com', 'partner.steampowered.com']);
 
+/** Signed-out visitors are sent to the portal's home page, with the page they wanted in `goto`. */
+function isSignInHomePage(finalUrl: string): boolean {
+	if (!URL.canParse(finalUrl)) return false;
+	const { hostname, pathname, searchParams } = new URL(finalUrl);
+	return ALLOWED_STEAMWORKS_HOSTS.has(hostname) && pathname === '/' && searchParams.has('goto');
+}
+
 /** Detect whether a response URL or HTML body represents a Steamworks login/Steam Guard page. */
 export function isLoginRedirect(finalUrl: string, bodySample: string): boolean {
+	if (isSignInHomePage(finalUrl)) return true;
 	if (/\/login\b|steamcommunity\.com\/openid|store\.steampowered\.com\/login/i.test(finalUrl)) {
 		return true;
 	}

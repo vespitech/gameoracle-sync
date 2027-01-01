@@ -5,8 +5,10 @@
  * runs Steamworks CSV fetches using the user's own browser session, streams
  * progress events back to the Game Oracle tab, and maintains a minimal numeric
  * toolbar badge count (never storing game names, figures, or credentials).
+ * Nothing is requested from Steamworks until the user has agreed to the data use.
  */
 
+import { grantConsent, hasConsent } from '../consent';
 import { EXTENSION_VERSION, type BuildMode } from '../manifest';
 import {
 	bridgeRequestSchema,
@@ -47,6 +49,13 @@ async function handleRequest(
 			...response
 		});
 	};
+
+	const contactsSteamworks =
+		request.type === 'check_steam_session' || request.type === 'fetch_reports';
+	if (contactsSteamworks && !(await hasConsent())) {
+		reply({ ok: false, error: 'consent_required' });
+		return;
+	}
 
 	switch (request.type) {
 		case 'ping':
@@ -157,26 +166,42 @@ chrome.runtime.onConnect.addListener((port) => {
 	});
 });
 
-// Popup status checks (from the extension's own origin only).
+/** App ID for the popup's sign-in check, which isn't about a particular game. */
+const SESSION_CHECK_APP_ID = 480;
+
+async function popupStatus() {
+	const consented = await hasConsent();
+	const stored = await chrome.storage.local.get(BADGE_STORAGE_KEY);
+	const session = consented ? await client.checkSession(SESSION_CHECK_APP_ID) : null;
+	return {
+		version: EXTENSION_VERSION,
+		consented,
+		dueCount: Number(stored[BADGE_STORAGE_KEY] ?? 0),
+		loggedIn: session?.loggedIn ?? false
+	};
+}
+
+// Popup messages (from the extension's own pages only, never a content script).
 chrome.runtime.onMessage.addListener((message: unknown, sender, sendResponse) => {
 	if (sender.id !== chrome.runtime.id) return false;
-	if (
-		typeof message === 'object' &&
-		message !== null &&
-		(message as { type?: unknown }).type === 'popup_status'
-	) {
-		const appId = Number((message as { appId?: unknown }).appId ?? 0);
-		void (async () => {
-			const stored = await chrome.storage.local.get(BADGE_STORAGE_KEY);
-			const dueCount = Number(stored[BADGE_STORAGE_KEY] ?? 0);
-			const session = appId > 0 ? await client.checkSession(appId) : await client.checkSession(480);
-			sendResponse({
-				version: EXTENSION_VERSION,
-				dueCount,
-				loggedIn: session.loggedIn
-			});
-		})();
-		return true;
-	}
-	return false;
+	if (!sender.url?.startsWith(chrome.runtime.getURL('popup/'))) return false;
+	const type =
+		typeof message === 'object' && message !== null
+			? (message as { type?: unknown }).type
+			: undefined;
+	if (type !== 'popup_status' && type !== 'grant_consent') return false;
+	void (async () => {
+		if (type === 'grant_consent') await grantConsent();
+		sendResponse(await popupStatus());
+	})();
+	return true;
+});
+
+// Ask for agreement straight after installation, and after an update that needs it.
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+	if (reason !== 'install' && reason !== 'update') return;
+	void (async () => {
+		if (await hasConsent()) return;
+		await chrome.tabs.create({ url: chrome.runtime.getURL('popup/popup.html') });
+	})();
 });

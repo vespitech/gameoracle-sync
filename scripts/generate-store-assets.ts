@@ -18,7 +18,7 @@ const GRAPHICS = [
 	{ name: 'screenshot-3-popup', width: 1280, height: 800 }
 ];
 
-const SAMPLE_STATUS = { version: EXTENSION_VERSION, loggedIn: true, dueCount: 2 };
+const SAMPLE_STATUS = { version: EXTENSION_VERSION, consented: true, loggedIn: true, dueCount: 2 };
 const POPUP_SCRIPT = '<script type="module" src="popup.js">';
 
 const folder = mkdtempSync(join(tmpdir(), 'gameoracle-sync-store-'));

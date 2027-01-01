@@ -11,41 +11,80 @@
 			<header class="header">
 				<img class="logo" src="../icons/mark.svg" width="48" height="48" alt="" />
 				<h1>GameOracle<span>-Sync</span></h1>
-				<span id="version" class="badge">v0.1.1</span>
+				<span id="version" class="badge">v0.2.0</span>
 			</header>
-			<p class="subtitle">
-				Sync your own Steamworks CSV reports straight into Game Oracle without storing passwords or
-				cookies.
-			</p>
-			<section class="status-card" aria-live="polite">
-				<div class="row">
-					<span class="label">Steamworks session</span>
-					<span id="steam-status" class="value">Checking…</span>
-				</div>
-				<div class="row">
-					<span class="label">Due reports</span>
-					<span id="due-count" class="value">0</span>
-				</div>
+			<section id="consent-view" class="view" aria-labelledby="consent-heading" hidden>
+				<h2 id="consent-heading">Before you start</h2>
+				<p>
+					When you start a sync, GameOracle-Sync uses your Steamworks session to download the
+					reports you choose. They can cover:
+				</p>
+				<ul>
+					<li>store traffic</li>
+					<li>campaign links</li>
+					<li>wishlists and purchases by wishlist month</li>
+					<li>sales</li>
+				</ul>
+				<p>
+					It passes them to your Game Oracle tab, which uploads them to your Game Oracle account. We
+					use them to show your game’s performance. We don’t sell them or use them for advertising.
+				</p>
+				<p>
+					It also checks whether you’re signed in to Steamworks when you start a sync or open this
+					menu. It never reads your Steam password, Steam Guard codes or cookies.
+				</p>
+				<p>
+					<a
+						href="https://www.game-oracle.com/privacy#gameoracle-sync"
+						target="_blank"
+						rel="noopener noreferrer"
+						>Read the privacy policy</a
+					>
+				</p>
+				<button id="agree" class="btn-action" type="button">Agree and continue</button>
+				<p class="note">
+					If you don’t agree, close this and the extension won’t contact Steamworks.
+				</p>
+				<p id="consent-error" class="error" role="alert" hidden>
+					We couldn’t save your choice. Please try again.
+				</p>
 			</section>
-			<div class="actions">
-				<a
-					id="open-app"
-					class="btn-action"
-					href="https://www.game-oracle.com/steamworks"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					Open Game Oracle
-				</a>
-				<a
-					id="open-steamworks"
-					class="btn-secondary"
-					href="https://partner.steamgames.com/"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					Sign in to Steamworks
-				</a>
+			<div id="status-view" class="view" hidden>
+				<p class="subtitle">
+					Sync your own Steamworks CSV reports straight into Game Oracle without storing passwords
+					or cookies.
+				</p>
+				<h2 id="status-heading" class="visually-hidden" tabindex="-1">Sync status</h2>
+				<section class="status-card" aria-live="polite">
+					<div class="row">
+						<span class="label">Steamworks session</span>
+						<span id="steam-status" class="value">Checking…</span>
+					</div>
+					<div class="row">
+						<span class="label">Due reports</span>
+						<span id="due-count" class="value">0</span>
+					</div>
+				</section>
+				<div class="actions">
+					<a
+						id="open-app"
+						class="btn-action"
+						href="https://www.game-oracle.com/"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Open Game Oracle
+					</a>
+					<a
+						id="open-steamworks"
+						class="btn-secondary"
+						href="https://partner.steamgames.com/"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Sign in to Steamworks
+					</a>
+				</div>
 			</div>
 			<footer class="footer">
 				<a
@@ -53,7 +92,14 @@
 					target="_blank"
 					rel="noopener noreferrer"
 				>
-					Help &amp; Privacy
+					Help
+				</a>
+				<a
+					href="https://www.game-oracle.com/privacy#gameoracle-sync"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					Privacy
 				</a>
 				<a
 					href="https://github.com/vespitech/gameoracle-sync"

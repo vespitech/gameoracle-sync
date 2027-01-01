@@ -15,18 +15,19 @@ GameOracle-Sync bridges your own authenticated Steamworks browser session to Gam
 ## How it works
 
 1. You stay signed into both Steamworks (`partner.steamgames.com` / `partner.steampowered.com`) and Game Oracle (`www.game-oracle.com`) in Chrome (or Chromium-based browsers such as Edge or Brave).
-2. When you click **Sync with GameOracle-Sync** inside Game Oracle, a minimal content script relays a validated `GAMEORACLE_SYNC_V1` request to the extension's MV3 service worker.
-3. The service worker verifies the sender tab origin, fetches the requested Steamworks CSV exports using `fetch(..., { credentials: 'include' })` with polite rate-limiting (at least 1 second between requests), and returns the CSV text back to your Game Oracle tab.
-4. The Game Oracle web app gzips each CSV and submits it to its own same-origin `POST /api/steamworks/import` endpoint using your normal Game Oracle session.
+2. Before it contacts Steamworks for the first time, the extension explains how it uses your data and asks you to agree.
+3. When you click **Sync with GameOracle-Sync** inside Game Oracle, a minimal content script relays a validated `GAMEORACLE_SYNC_V1` request to the extension's MV3 service worker.
+4. The service worker verifies the sender tab origin, fetches the requested Steamworks CSV exports using `fetch(..., { credentials: 'include' })` with polite rate-limiting (at least 1 second between requests), and returns the CSV text back to your Game Oracle tab.
+5. The Game Oracle web app gzips each CSV and submits it to its own same-origin `POST /api/steamworks/import` endpoint using your normal Game Oracle session.
 
 ## Strict least-privilege permissions
 
-- `permissions`: `["storage"]` (stores only the numeric count of due reports for the toolbar badge—never game names, figures, or credentials).
+- `permissions`: `["storage"]` (stores the number of due reports for the toolbar badge and your agreement to the data use, never game names, figures, or credentials).
 - `host_permissions`:
   - `https://partner.steamgames.com/*`
   - `https://partner.steampowered.com/*`
 - `content_scripts`:
-  - Production builds match only `https://www.game-oracle.com/*` and `https://game-oracle.com/*`.
+  - Production builds match only `https://www.game-oracle.com/*`, `https://game-oracle.com/*` and `https://beta.game-oracle.com/*`.
   - Development builds (`pnpm build:dev`) additionally allow `http://localhost:5173/*`.
 
 Never requested: `cookies`, `tabs`, `webRequest`, `history`, or `<all_urls>`.
