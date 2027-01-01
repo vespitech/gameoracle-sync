@@ -28,7 +28,7 @@ Requests run through your existing Steamworks session, so the extension never to
 
 The source code is open under the Apache License 2.0 at https://github.com/vespitech/gameoracle-sync if you'd like to inspect it yourself.
 
-You'll need a paid Game Oracle account with a linked game, plus Steamworks access to that game's reports. Made by Vespitech Ltd (the team behind Game Oracle), and not affiliated with or endorsed by Valve.
+You'll need a paid Game Oracle account with a linked game, plus Steamworks access to that game's reports. Steamworks syncing is in beta at beta.game-oracle.com, which opens to invited accounts first. Made by Vespitech Ltd (the team behind Game Oracle), and not affiliated with or endorsed by Valve.
 
 ## Category and links
 
@@ -51,7 +51,7 @@ Fetches your Steamworks Partner CSV reports using your active browser session wh
 | `storage`                                                                                                           | Stores the count of due reports to display on the toolbar badge, and the user's agreement to the data use.                                                              |
 | `https://partner.steamgames.com/*`                                                                                  | Checks whether the user is signed in to Steamworks when they open the popup or start a sync, and fetches the Store traffic and Campaign links CSV exports they request. |
 | `https://partner.steampowered.com/*`                                                                                | Fetches the Wishlists, Purchases by wishlist month and Sales CSV exports when the user starts a sync.                                                                   |
-| Content script on `https://www.game-oracle.com/*`, `https://game-oracle.com/*` and `https://beta.game-oracle.com/*` | Passes the user's sync requests and the returned CSV files between the Game Oracle tab and the extension. The beta address is our own test site.                        |
+| Content script on `https://www.game-oracle.com/*`, `https://game-oracle.com/*` and `https://beta.game-oracle.com/*` | Passes the user's sync requests and the returned CSV files between the Game Oracle tab and the extension. The beta address is where syncing is available first.         |
 
 Remote code: none. All scripts are in the package.
 
@@ -70,6 +70,12 @@ Reviewers need a paid Game Oracle account on the beta site and Steamworks access
 > 2. Sign in to https://beta.game-oracle.com with the test account provided.
 > 3. Open the linked game's "Data and settings" tab. The "Sync with GameOracle-Sync" button appears above "Report coverage".
 > 4. Click it. Without a Steamworks partner session, the dialog asks you to sign in to Steamworks. With one, choose the reports and click "Sync now".
+
+The test account must be on the beta whitelist and have a linked game. Without the whitelist, signing in sends the reviewer to the live site, which has no sync button yet.
+
+## When syncing reaches the live site
+
+Point **Open Game Oracle** in `src/popup/popup.html` at `https://www.game-oracle.com/`, remove the beta sentence from the full description, use the live address in the test instructions, and release a new version.
 
 ## Images
 

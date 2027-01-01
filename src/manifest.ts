@@ -8,7 +8,7 @@
 
 export type BuildMode = 'prod' | 'dev';
 
-export const EXTENSION_VERSION = '0.2.0';
+export const EXTENSION_VERSION = '0.2.1';
 
 /** Production Game Oracle origins allowed to talk to the content-script bridge. */
 export const PROD_APP_ORIGINS = [
