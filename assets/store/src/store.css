@@ -1,0 +1,153 @@
+@font-face {
+	font-family: 'Titillium Web';
+	font-weight: 400;
+	src: url('../../fonts/titillium-web-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Titillium Web';
+	font-weight: 700;
+	src: url('../../fonts/titillium-web-latin-700-normal.woff2') format('woff2');
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	overflow: hidden;
+	background: #0b0a15;
+	color: #f4f5f9;
+	font-family: 'Titillium Web', sans-serif;
+}
+
+h1,
+p {
+	margin: 0;
+}
+
+h1 span,
+p {
+	color: #9cb2c7;
+}
+
+/* Promo tiles */
+.promo {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 100vh;
+}
+
+.promo h1 {
+	font-weight: 700;
+	line-height: 1.1;
+}
+
+.promo-small {
+	flex-direction: column;
+	gap: 10px;
+	text-align: center;
+}
+
+.promo-small img {
+	width: 150px;
+}
+
+.promo-small h1 {
+	font-size: 38px;
+}
+
+.promo-small p {
+	margin-top: 2px;
+	font-size: 19px;
+}
+
+.promo-marquee {
+	gap: 64px;
+}
+
+.promo-marquee img {
+	width: 380px;
+}
+
+.promo-marquee h1 {
+	font-size: 92px;
+}
+
+.promo-marquee p {
+	margin-top: 14px;
+	font-size: 36px;
+	line-height: 1.3;
+}
+
+/* Screenshots */
+.shot {
+	display: flex;
+	flex-direction: column;
+	height: 100vh;
+	padding: 40px 56px 0;
+}
+
+.shot header {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	margin-bottom: 28px;
+}
+
+.shot header img {
+	width: 84px;
+}
+
+.shot h1 {
+	font-size: 36px;
+	line-height: 1.2;
+}
+
+.shot header p {
+	font-size: 20px;
+}
+
+.frame {
+	display: block;
+	border: 1px solid rgba(156, 178, 199, 0.35);
+	border-radius: 16px;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.shot-popup {
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	gap: 72px;
+	padding: 0 88px;
+}
+
+.shot-popup > div {
+	flex: 1;
+}
+
+.shot-popup img {
+	width: 150px;
+	margin-bottom: 24px;
+}
+
+.shot-popup h1 {
+	font-size: 48px;
+}
+
+.shot-popup p {
+	margin-top: 18px;
+	font-size: 23px;
+	line-height: 1.4;
+}
+
+.shot-popup iframe {
+	flex: none;
+	width: 336px;
+	height: 384px;
+	zoom: 1.5;
+	border-radius: 12px;
+}

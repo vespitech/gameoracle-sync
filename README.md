@@ -1,5 +1,7 @@
 # GameOracle-Sync
 
+<img src="assets/brand/wordmark.svg" alt="" width="520" />
+
 Open-source Manifest V3 Chrome extension for 1-click syncing of Steamworks CSV reports (**Store traffic**, **Campaign links / UTM**, **Purchases by wishlist month**, and **Sales / Wishlists** for CSV-only accounts) straight into [Game Oracle](https://www.game-oracle.com).
 
 Licensed under the [Apache License 2.0](LICENSE).
@@ -53,8 +55,20 @@ pnpm package
 
 `pnpm package` builds `dist/` (verifying zero `localhost` references in `manifest.json`) and writes a reproducible ZIP archive to `dist-zip/gameoracle-sync-v<version>.zip`.
 
+## Brand assets
+
+SVG sources live in `assets/brand/` and the store templates are in `assets/store/src/`. After changing them, regenerate the committed PNGs (this needs Chrome or Chromium; set `CHROME_PATH` if it isn't found):
+
+```bash
+pnpm icons          # extension icons, 16 to 128 px
+pnpm store-assets   # Chrome Web Store tiles and screenshots
+```
+
+The Apache License covers the code. It doesn't grant rights to the Game Oracle name or logo, which belong to Vespitech Ltd, so please use your own name and icon if you publish a fork. Titillium Web is bundled under the [SIL Open Font License](assets/fonts/OFL.txt).
+
 ## Documentation
 
+- [Chrome Web Store listing](docs/STORE_LISTING.md)
 - [Privacy Policy](PRIVACY.md)
 - [Steamworks Portal Endpoints](docs/STEAMWORKS_ENDPOINTS.md)
 - [User Help Guide](https://www.game-oracle.com/help/steamworks-sync)

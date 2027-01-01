@@ -6,7 +6,7 @@
  *   tsx scripts/build.ts dev   -> dist-dev/  (Local unpacked build, includes localhost:5173)
  */
 
-import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { build } from 'vite';
 import { buildManifest, type BuildMode } from '../src/manifest';
@@ -20,6 +20,7 @@ async function main(): Promise<void> {
 	mkdirSync(resolve(outDir, 'content'), { recursive: true });
 	mkdirSync(resolve(outDir, 'popup'), { recursive: true });
 	mkdirSync(resolve(outDir, 'icons'), { recursive: true });
+	mkdirSync(resolve(outDir, 'fonts'), { recursive: true });
 
 	const sharedDefine = {
 		__BUILD_MODE__: JSON.stringify(mode)
@@ -80,9 +81,13 @@ async function main(): Promise<void> {
 		}
 	});
 
-	// 4. Static popup HTML/CSS and PNG icons
+	// 4. Static popup HTML/CSS, logo, fonts (with their licence) and PNG icons
 	copyFileSync(resolve('src/popup/popup.html'), resolve(outDir, 'popup/popup.html'));
 	copyFileSync(resolve('src/popup/popup.css'), resolve(outDir, 'popup/popup.css'));
+	copyFileSync(resolve('assets/brand/mark.svg'), resolve(outDir, 'icons/mark.svg'));
+	for (const file of readdirSync(resolve('assets/fonts'))) {
+		copyFileSync(resolve('assets/fonts', file), resolve(outDir, 'fonts', file));
+	}
 
 	for (const size of [16, 32, 48, 128]) {
 		const iconPath = resolve(`assets/icons/icon-${size}.png`);

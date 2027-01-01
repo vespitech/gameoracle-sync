@@ -1,6 +1,6 @@
 {
 	"name": "gameoracle-sync",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"private": true,
 	"type": "module",
 	"description": "Open-source Manifest V3 Chrome extension for 1-click Steamworks CSV syncing into Game Oracle",
@@ -14,6 +14,7 @@
 	"scripts": {
 		"preinstall": "npx only-allow pnpm",
 		"icons": "tsx scripts/generate-icons.ts",
+		"store-assets": "pnpm build && tsx scripts/generate-store-assets.ts",
 		"build": "tsx scripts/build.ts prod",
 		"build:dev": "tsx scripts/build.ts dev",
 		"package": "pnpm build && tsx scripts/package.ts",

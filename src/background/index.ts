@@ -31,7 +31,7 @@ async function applyBadge(dueCount: number): Promise<void> {
 	await chrome.storage.local.set({ [BADGE_STORAGE_KEY]: clamped });
 	await chrome.action.setBadgeText({ text: clamped > 0 ? String(clamped) : '' });
 	if (clamped > 0) {
-		await chrome.action.setBadgeBackgroundColor({ color: '#c81d25' });
+		await chrome.action.setBadgeBackgroundColor({ color: '#d4163c' });
 	}
 }
 

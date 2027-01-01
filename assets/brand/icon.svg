@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>GameOracle-Sync</title>
+  <rect width="128" height="128" rx="28" fill="#0b0a15"/>
+  <rect x="1" y="1" width="126" height="126" rx="27" fill="none" stroke="#9cb2c7" stroke-opacity="0.35" stroke-width="2"/>
+  <g transform="translate(64 64) scale(0.19) translate(-233 -235)">
+    <g>
+      <rect x="220" y="15" width="27" height="24" rx="5" fill="#f4f5f9"/>
+      <rect x="220" y="54" width="27" height="24" rx="5" fill="#f4f5f9"/>
+      <rect x="220" y="94" width="27" height="20" rx="5" fill="#8ba0b6"/>
+      <rect x="166" y="65" width="30" height="13" rx="5" fill="#f4f5f9"/>
+      <rect x="271" y="65" width="30" height="13" rx="5" fill="#f4f5f9"/>
+      <rect x="110" y="65" width="33" height="13" rx="5" fill="#f4f5f9"/>
+      <rect x="323" y="65" width="33" height="13" rx="5" fill="#f4f5f9"/>
+      <rect x="110" y="94" width="33" height="21" rx="5" fill="#f4f5f9"/>
+      <rect x="323" y="94" width="33" height="21" rx="5" fill="#f4f5f9"/>
+      <rect x="57" y="116" width="31" height="31" rx="5" fill="#dce4ea"/>
+      <rect x="378" y="116" width="31" height="31" rx="5" fill="#dce4ea"/>
+      <path fill="#6b849e" stroke="#6b849e" stroke-width="6" stroke-linejoin="round" d="M169 97H192V114L169 124ZM297 97H274V114L297 124Z"/>
+      <path fill="#536c8b" stroke="#536c8b" stroke-width="6" stroke-linejoin="round" d="M114 133H140V142L114 157ZM352 133H326V142L352 157Z"/>
+      <path fill="#435a78" stroke="#435a78" stroke-width="6" stroke-linejoin="round" d="M60 165H85V173L60 190ZM406 165H381V173L406 190Z"/>
+      <path fill="#2f4a72" stroke="#2f4a72" stroke-width="6" stroke-linejoin="round" d="M60 307L87 325V339H60ZM406 307L379 325V339H406ZM114 344L140 359V374H114ZM352 344L326 359V374H352ZM168 381L193 385V405H168ZM298 381L273 385V405H298Z"/>
+      <rect x="220" y="390" width="27" height="24" rx="5" fill="#2f4a72"/>
+      <rect x="58" y="355" width="31" height="13" rx="5" fill="#233c63"/>
+      <rect x="378" y="355" width="31" height="13" rx="5" fill="#233c63"/>
+      <rect x="112" y="391" width="31" height="14" rx="5" fill="#233c63"/>
+      <rect x="323" y="391" width="31" height="14" rx="5" fill="#233c63"/>
+      <rect x="220" y="430" width="27" height="24" rx="5" fill="#233c63"/>
+      <path fill="none" stroke="#f4f5f9" stroke-width="9" stroke-linecap="round" d="M60 77H86M73 64V90M383 80H409M396 67V93"/>
+      <path fill="none" stroke="#233c63" stroke-width="9" stroke-linecap="round" d="M60 399H86M73 386V412M383 395H409M396 382V408"/>
+    </g>
+    <path fill="#0b0a15" stroke="#b0c1d1" stroke-width="20" stroke-linejoin="round" d="M45 251L162 171Q199 144 233 144Q268 144 305 171L421 251L305 332Q268 359 233 359Q199 359 162 332Z"/>
+    <path fill="#2f4a72" stroke="#2f4a72" stroke-width="6" stroke-linejoin="round" d="M130 228V272L99 250ZM337 228V272L370 250Z"/>
+    <circle cx="233" cy="251" r="67.5" fill="none" stroke="#b9c8d6" stroke-width="21"/>
+    <circle cx="220" cy="238" r="20" fill="#f4f5f9"/>
+    <g fill="#f4f5f9">
+      <path d="M-44.2 134.1A295.0 295.0 0 0 1 506.5 124.5L538.0 123.2L503.7 194.7L450.9 135.5L482.4 134.2A269.0 269.0 0 0 0 -19.8 143.0Z"/>
+      <path d="M510.2 335.9A295.0 295.0 0 0 1 -40.5 345.5L-72.0 346.8L-37.7 275.3L15.1 334.5L-16.4 335.8A269.0 269.0 0 0 0 485.8 327.0Z"/>
+    </g>
+  </g>
+</svg>

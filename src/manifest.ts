@@ -8,7 +8,7 @@
 
 export type BuildMode = 'prod' | 'dev';
 
-export const EXTENSION_VERSION = '0.1.0';
+export const EXTENSION_VERSION = '0.1.1';
 
 /** Production Game Oracle origins allowed to talk to the content-script bridge. */
 export const PROD_APP_ORIGINS = ['https://www.game-oracle.com', 'https://game-oracle.com'] as const;
@@ -35,7 +35,7 @@ export function buildManifest(mode: BuildMode): chrome.runtime.ManifestV3 {
 		short_name: 'GameOracle-Sync',
 		version: EXTENSION_VERSION,
 		description:
-			'1-click Steamworks CSV sync into Game Oracle using your own authenticated browser session. No Steam credentials are ever stored.',
+			'Sync your Steamworks CSV reports into Game Oracle in one click using your browser session (no Steam password needed).',
 		homepage_url: 'https://www.game-oracle.com/help/steamworks-sync',
 		permissions: ['storage'],
 		host_permissions: [...STEAMWORKS_HOST_PERMISSIONS],

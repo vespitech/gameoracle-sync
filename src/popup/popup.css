@@ -1,14 +1,30 @@
+/*
+ * Colours, panels and buttons follow the Game Oracle app: brand tokens from its
+ * tailwind.config.ts, `glass-panel-subtle`, `glass-btn` and `glass-btn-action`
+ * from its src/layout.css.
+ */
+
+@font-face {
+	font-family: 'Titillium Web';
+	font-weight: 400;
+	src: url('../fonts/titillium-web-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Titillium Web';
+	font-weight: 700;
+	src: url('../fonts/titillium-web-latin-700-normal.woff2') format('woff2');
+}
+
 :root {
 	color-scheme: dark;
-	--bg: #0f0d12;
-	--panel: rgba(255, 255, 255, 0.06);
-	--border: rgba(255, 255, 255, 0.14);
-	--text: #f5f3f7;
-	--muted: rgba(245, 243, 247, 0.75);
-	--crimson-start: #c81d25;
-	--crimson-end: #9b111e;
-	--ok: #4ade80;
-	--warn: #fbbf24;
+	--background: #0b0a15;
+	--text: #f4f5f9;
+	--light: #9cb2c7;
+	--success: #45b679;
+	--warning: #fbbf24;
+	--glow: 239, 68, 68;
+	--hairline: rgba(255, 255, 255, 0.1);
 }
 
 * {
@@ -17,15 +33,10 @@
 
 body {
 	margin: 0;
-	width: 320px;
-	background:
-		radial-gradient(circle at top right, rgba(200, 29, 37, 0.2), transparent 60%), var(--bg);
+	width: 336px;
+	background: var(--background);
 	color: var(--text);
-	font-family:
-		system-ui,
-		-apple-system,
-		'Segoe UI',
-		sans-serif;
+	font-family: 'Titillium Web', system-ui, sans-serif;
 	font-size: 14px;
 	line-height: 1.45;
 }
@@ -34,45 +45,62 @@ body {
 	padding: 16px;
 	display: flex;
 	flex-direction: column;
-	gap: 12px;
+	gap: 14px;
 }
 
 .header {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	gap: 8px;
+	gap: 10px;
+}
+
+.logo {
+	flex: none;
 }
 
 h1 {
 	margin: 0;
-	font-size: 16px;
+	font-size: 19px;
 	font-weight: 700;
+	line-height: 1.2;
+}
+
+h1 span {
+	color: var(--light);
 }
 
 .badge {
-	padding: 2px 8px;
+	margin-left: auto;
+	padding: 1px 8px;
 	border-radius: 999px;
-	background: var(--panel);
-	border: 1px solid var(--border);
-	font-size: 11px;
-	color: var(--muted);
+	background: rgba(255, 255, 255, 0.05);
+	border: 1px solid var(--hairline);
+	font-size: 12px;
+	color: var(--light);
 }
 
 .subtitle {
 	margin: 0;
-	font-size: 12px;
-	color: var(--muted);
+	font-size: 13px;
+	color: rgba(244, 245, 249, 0.8);
 }
 
 .status-card {
-	background: var(--panel);
-	border: 1px solid var(--border);
-	border-radius: 12px;
-	padding: 12px;
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
+	position: relative;
+	background: linear-gradient(135deg, rgba(30, 30, 40, 0.8) 0%, rgba(20, 20, 30, 0.9) 100%);
+	border: 1px solid rgba(var(--glow), 0.3);
+	border-radius: 16px;
+	padding: 4px 14px;
+	box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+}
+
+/* The app's `glass-glow-top` accent line */
+.status-card::before {
+	content: '';
+	position: absolute;
+	inset: -1px 16px auto;
+	height: 2px;
+	background: linear-gradient(90deg, transparent, rgba(var(--glow), 0.6), transparent);
 }
 
 .row {
@@ -80,24 +108,30 @@ h1 {
 	justify-content: space-between;
 	align-items: center;
 	gap: 8px;
+	padding: 9px 0;
+}
+
+.row + .row {
+	border-top: 1px solid var(--hairline);
 }
 
 .label {
-	color: var(--muted);
-	font-size: 12px;
-}
-
-.value {
-	font-weight: 600;
+	color: var(--light);
 	font-size: 13px;
 }
 
+.value {
+	font-weight: 700;
+	font-size: 14px;
+	font-variant-numeric: tabular-nums;
+}
+
 .value.ok {
-	color: var(--ok);
+	color: var(--success);
 }
 
 .value.warn {
-	color: var(--warn);
+	color: var(--warning);
 }
 
 .actions {
@@ -108,36 +142,78 @@ h1 {
 
 .btn-action,
 .btn-secondary {
-	display: inline-flex;
+	display: flex;
 	align-items: center;
 	justify-content: center;
-	padding: 9px 14px;
-	border-radius: 999px;
+	min-height: 40px;
+	padding: 8px 16px;
 	text-decoration: none;
-	font-weight: 600;
-	font-size: 13px;
+	font-size: 14px;
 	color: #fff;
+	transition:
+		filter 0.2s ease,
+		background-color 0.2s ease,
+		border-color 0.2s ease,
+		box-shadow 0.2s ease;
 }
 
 .btn-action {
-	background: linear-gradient(135deg, var(--crimson-start), var(--crimson-end));
-	border: 1px solid rgba(255, 255, 255, 0.18);
+	border-radius: 999px;
+	background: linear-gradient(to right, rgb(235, 40, 79), rgb(176, 9, 42));
+	font-weight: 700;
+}
+
+.btn-action:hover {
+	filter: brightness(1.1);
+	box-shadow: 0 6px 18px rgba(var(--glow), 0.25);
 }
 
 .btn-secondary {
-	background: var(--panel);
-	border: 1px solid var(--border);
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.05);
+	border: 1px solid var(--hairline);
+	color: rgba(255, 255, 255, 0.85);
+}
+
+.btn-secondary:hover {
+	background: rgba(255, 255, 255, 0.08);
+	border-color: rgba(var(--glow), 0.3);
+	color: #fff;
 }
 
 .footer {
 	display: flex;
 	justify-content: space-between;
-	padding-top: 6px;
-	border-top: 1px solid var(--border);
-	font-size: 12px;
+	padding-top: 10px;
+	border-top: 1px solid var(--hairline);
+	font-size: 13px;
 }
 
 .footer a {
-	color: var(--muted);
-	text-decoration: underline;
+	color: var(--light);
+	text-underline-offset: 3px;
+}
+
+.footer a:hover {
+	color: var(--text);
+}
+
+a:focus-visible {
+	outline: 2px solid var(--text);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+.btn-action:focus-visible {
+	border-radius: 999px;
+}
+
+.btn-secondary:focus-visible {
+	border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		transition: none !important;
+	}
 }

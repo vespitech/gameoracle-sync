@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { buildManifest } from '../src/manifest';
 
@@ -20,5 +21,23 @@ describe('buildManifest', () => {
 		const matches = manifest.content_scripts?.[0]?.matches ?? [];
 		expect(matches).toContain('http://localhost:5173/*');
 		expect(manifest.permissions).toEqual(['storage']);
+	});
+
+	it('points every icon at a PNG of its declared size', () => {
+		const manifest = buildManifest('prod');
+		const icons = Object.entries(manifest.icons ?? {});
+		expect(icons.map(([size]) => size)).toEqual(['16', '32', '48', '128']);
+		expect(manifest.action?.default_icon).toEqual(manifest.icons);
+		for (const [size, path] of icons) {
+			const png = readFileSync(`assets/${path}`);
+			// IHDR width and height
+			expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([Number(size), Number(size)]);
+		}
+	});
+
+	it('keeps the description within the Chrome Web Store limit and in step with the listing', () => {
+		const description = buildManifest('prod').description ?? '';
+		expect(description.length).toBeLessThanOrEqual(132);
+		expect(readFileSync('docs/STORE_LISTING.md', 'utf8')).toContain(description);
 	});
 });

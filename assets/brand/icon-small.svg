@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>GameOracle-Sync</title>
+  <rect width="128" height="128" rx="28" fill="#0b0a15"/>
+  <rect x="2.0" y="2.0" width="124" height="124" rx="26.0" fill="none" stroke="#9cb2c7" stroke-opacity="0.35" stroke-width="4"/>
+  <path fill="#0b0a15" stroke="#a9bccd" stroke-width="6.5" stroke-linejoin="round" d="M31 64L48 49.6Q56.8 44 64 44Q71.2 44 80 49.6L97 64L80 78.4Q71.2 84 64 84Q56.8 84 48 78.4Z"/>
+  <circle cx="64" cy="64" r="9" fill="#f4f5f9"/>
+  <g fill="#f4f5f9">
+    <path d="M15.9 43.6A52.25 52.25 0 0 1 109.2 37.9L119.0 36.1L111.4 60.2L92.1 43.9L101.9 42.1A43.75 43.75 0 0 0 23.7 46.9Z"/>
+    <path d="M112.1 84.4A52.25 52.25 0 0 1 18.8 90.1L9.0 91.9L16.6 67.8L35.9 84.1L26.1 85.9A43.75 43.75 0 0 0 104.3 81.1Z"/>
+  </g>
+</svg>
